@@ -1537,7 +1537,7 @@ function loadAdminDashboard(){
   const oc = document.getElementById('adminOrders');
   if(!orders.length) oc.innerHTML = '<p class="text-secondary mb-0">No orders yet.</p>';
   else oc.innerHTML = `<div class="table-responsive"><table class="table table-hover align-middle mb-0">
-    <thead><tr><th>Order ID</th><th>Student</th><th>Amount</th><th>Pickup</th><th>Status</th><th>QR</th><th>Cancel / Update</th></tr></thead>
+    <thead><tr><th>Order ID</th><th>Student</th><th>Items</th><th>Amount</th><th>Pickup</th><th>Status</th><th>QR</th><th>Cancel / Update</th></tr></thead>
     <tbody>${orders.map(o => {
       const user = data.users.find(u => u.id === o.userId || u.uid === o.userId);
       const collected = o.status === 'Collected';
@@ -1545,6 +1545,7 @@ function loadAdminDashboard(){
       return `<tr>
         <td><span class="order-id-code">${o.id}</span></td>
         <td>${escapeHtml(user ? user.name : (o.studentName || 'Unknown'))}<div class="small text-secondary">${escapeHtml(user ? user.email : (o.studentEmail || ''))}</div></td>
+        <td class="small">${(o.items || []).map(i => `${escapeHtml(i.name)} × ${i.quantity}`).join('<br>')}</td>
         <td>₹${o.totalAmount.toFixed(2)}</td>
         <td>${escapeHtml(o.pickupTime)}</td>
         <td><span class="status-badge bg-${statusColor(o.status)} text-dark">${o.status}</span></td>
@@ -1558,7 +1559,7 @@ function loadAdminDashboard(){
           <div class="d-flex gap-1 flex-wrap">
             ${canAdminCancel(o) ? `<button class="btn btn-sm btn-cancel-soft" onclick="confirmAdminCancel('${o.id}')"><i class="bi bi-x-circle me-1"></i>Cancel</button>` : ''}
             <select class="form-select form-select-sm admin-select" onchange="updateOrderStatus('${o.id}', this.value)" ${(collected || cancelled) ? 'disabled' : ''}>
-              ${['Order Placed','Order Confirmed','Preparing','Ready for Pickup','Collected'].map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+              ${(cancelled ? ['Cancelled'] : ['Order Placed','Order Confirmed','Preparing','Ready for Pickup','Collected']).map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
             </select>
           </div>
         </td>
@@ -1604,6 +1605,7 @@ function showOrderQr(orderId){
     <div class="mt-1">
       <span class="status-badge bg-${statusColor(order.status)} text-dark">${order.status}</span>
     </div>
+    <div class="small mt-2">${(order.items || []).map(i => `${escapeHtml(i.name)} × ${i.quantity}`).join('<br>')}</div>
   `;
   document.getElementById('modalQrToken').textContent = order.qrToken;
 
