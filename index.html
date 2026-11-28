@@ -1128,6 +1128,8 @@ function loadStudentDashboard(){
   const data = getData();
   const items = data.menuItems.filter(i => i.available);
   const c = document.getElementById('orderMenu');
+  const prevQty = {};
+  c.querySelectorAll('input[name^="qty_"]').forEach(i => { prevQty[i.name] = i.value; });
   if(!items.length){ c.innerHTML = '<div class="col-12"><p>No items available.</p></div>'; return; }
   c.innerHTML = items.map(item => `
     <div class="col">
@@ -1141,7 +1143,7 @@ function loadStudentDashboard(){
             <span class="stock-pill ${item.stock < 10 ? 'low' : ''}">stock ${item.stock}</span>
           </div>
           <label class="form-label fw-semibold small mb-1">Qty</label>
-          <input type="number" name="qty_${item.id}" min="0" max="${item.stock}" value="0" class="form-control form-control-premium form-control-sm">
+          <input type="number" name="qty_${item.id}" min="0" max="${item.stock}" value="${Math.min(Number(prevQty['qty_' + item.id]) || 0, item.stock)}" ${item.stock < 1 ? 'disabled' : ''} class="form-control form-control-premium form-control-sm">
         </div>
       </div>
     </div>
@@ -1183,14 +1185,14 @@ async function placeOrder(e){
   const pickup = document.getElementById('pickupTime').value;
   if(!pickup) return flash('Select pickup time.','error');
   let total = 0, selected = [];
-  data.menuItems.forEach(item => {
+  for(const item of data.menuItems){
     const qty = parseInt(document.querySelector(`input[name="qty_${item.id}"]`)?.value || 0);
     if(qty > 0){
       if(qty > item.stock) return flash(`Not enough stock for ${item.name}.`,'error');
       total += item.price * qty;
       selected.push({ ...item, quantity:qty });
     }
-  });
+  }
   if(!selected.length) return flash('Select at least one item.','error');
   if(!firebaseAuth.currentUser || firebaseAuth.currentUser.uid !== (user.uid || user.id)) return flash('Please log in again to use your wallet.','error');
 
@@ -1200,7 +1202,7 @@ async function placeOrder(e){
     userId: user.uid || user.id,
     studentName: user.name,
     studentEmail: user.email,
-    items: selected.map(i => ({ name:i.name, quantity:i.quantity, price:i.price })),
+    items: selected.map(i => ({ id:i.id, name:i.name, quantity:i.quantity, price:i.price })),
     totalAmount: total,
     pickupTime: pickup,
     status: 'Order Placed',
@@ -1213,23 +1215,34 @@ async function placeOrder(e){
     const txnRef = walletTransactionsCollection.doc(`debit_${order.id}`);
     await firestore.runTransaction(async transaction => {
       const userSnap = await transaction.get(userRef);
+      const stockUpdates = [];
+      for(const sel of selected){
+        const menuRef = sharedMenuCollection.doc(String(sel.id));
+        const menuSnap = await transaction.get(menuRef);
+        const live = menuSnap.exists ? menuSnap.data() : null;
+        if(!live || !live.available || Number(live.stock) < sel.quantity) throw new Error('OUT_OF_STOCK:' + sel.name);
+        stockUpdates.push({ ref: menuRef, stock: Number(live.stock) - sel.quantity });
+      }
       if(!userSnap.exists) throw new Error('Student wallet was not found.');
       const latestBalance = Number(userSnap.data().walletBalance || 0);
       if(latestBalance < total) throw new Error('INSUFFICIENT_BALANCE');
+      stockUpdates.forEach(u => transaction.update(u.ref, { stock: u.stock }));
       transaction.update(userRef, {walletBalance: latestBalance - total, walletUpdatedAt:new Date().toISOString()});
       transaction.set(orderRef, order);
       transaction.set(txnRef, {id:txnRef.id,userId:user.uid || user.id,amount:total,type:'DEBIT',description:`Order ${order.id}`,createdAt:new Date().toISOString()});
     });
   }catch(error){
     console.error('Order/wallet transaction error:',error);
+    if(String(error.message).startsWith('OUT_OF_STOCK:')) return flash(`Sorry, ${error.message.split(':')[1]} is out of stock or has less stock than you selected.`,'error');
     return flash(error.message === 'INSUFFICIENT_BALANCE' ? 'Insufficient wallet balance. Please add money first.' : 'Order could not be placed. Please try again.','error');
   }
+  data.menuItems = getData().menuItems; // stock now comes live from Firestore
   data.orders.push(order);
-  selected.forEach(item => { const mi = data.menuItems.find(m => m.id === item.id); if(mi) mi.stock -= item.quantity; });
   const uRec = data.users.find(u => u.id === user.id || u.uid === user.id); if(uRec) uRec.walletBalance = Number(uRec.walletBalance || 0) - total;
   data.transactions.push({ id:`debit_${order.id}`, userId:user.uid || user.id, amount:total, type:'DEBIT', description:`Order ${order.id}`, createdAt:new Date().toISOString() });
   saveData(data);
   flash(`Order placed successfully! 🎉 Your Order ID: <b>${order.id}</b>`,'success');
+  document.querySelectorAll('#orderMenu input[name^="qty_"]').forEach(i => { i.value = 0; });
   loadStudentDashboard();
 }
 
@@ -1298,12 +1311,23 @@ async function cancelOrder(orderId, cancelledBy, reason){
 
       const currentBalance = Number(userSnap.data().walletBalance || 0);
 
+      const localMenu = getData().menuItems;
+      const stockRestores = [];
+      for(const it of (liveOrder.items || [])){
+        const menuId = it.id ?? (localMenu.find(m => m.name === it.name) || {}).id;
+        if(menuId === undefined) continue;
+        const menuRef = sharedMenuCollection.doc(String(menuId));
+        const menuSnap = await transaction.get(menuRef);
+        if(menuSnap.exists) stockRestores.push({ ref: menuRef, stock: Number(menuSnap.data().stock || 0) + Number(it.quantity || 0) });
+      }
+
       transaction.update(orderRef, {
         status: 'Cancelled',
         cancelledAt,
         cancelledBy,
         cancelReason: finalReason
       });
+      stockRestores.forEach(r => transaction.update(r.ref, { stock: r.stock }));
 
       if(shouldRefund){
         transaction.update(userRef, {
@@ -1347,10 +1371,6 @@ async function cancelOrder(orderId, cancelledBy, reason){
     localOrder.cancelledBy = cancelledBy;
     localOrder.cancelReason = finalReason;
   }
-  order.items.forEach(item => {
-    const mi = fresh.menuItems.find(m => m.name === item.name);
-    if(mi) mi.stock += item.quantity;
-  });
   if(shouldRefund){
     const uRec = fresh.users.find(u => u.id === order.userId || u.uid === order.userId);
     if(uRec) uRec.walletBalance = Number(uRec.walletBalance || 0) + Number(order.totalAmount || 0);
@@ -1546,8 +1566,9 @@ function loadAdminDashboard(){
     }).join('')}</tbody></table></div>`;
 
   const mc = document.getElementById('adminMenu');
+  const hiddenCount = data.menuItems.filter(i => !i.available).length;
   if(!data.menuItems.length) mc.innerHTML = '<p class="text-secondary mb-0">No menu items.</p>';
-  else mc.innerHTML = `<div class="table-responsive"><table class="table table-hover align-middle mb-0">
+  else mc.innerHTML = `${hiddenCount ? `<div class="text-end mb-3"><button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="deleteHiddenItems()">Delete all hidden items (${hiddenCount})</button></div>` : ''}<div class="table-responsive"><table class="table table-hover align-middle mb-0">
     <thead><tr><th>Item</th><th>Price</th><th>Stock</th><th>Status</th><th></th></tr></thead>
     <tbody>${data.menuItems.map(i => `
       <tr>
@@ -1555,7 +1576,7 @@ function loadAdminDashboard(){
         <td>₹${i.price.toFixed(0)}</td>
         <td>${i.stock}</td>
         <td>${i.available ? '<span class="badge bg-success rounded-pill">Available</span>' : '<span class="badge bg-secondary rounded-pill">Hidden</span>'}</td>
-        <td><button class="btn btn-sm btn-outline-soft px-3" onclick="toggleMenuItem(${i.id})">Toggle</button></td>
+        <td class="text-nowrap"><button class="btn btn-sm btn-outline-soft px-3" onclick="toggleMenuItem(${i.id})">Toggle</button>${i.available ? '' : ` <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="deleteMenuItem(${i.id})">Delete</button>`}</td>
       </tr>
     `).join('')}</tbody></table></div>`;
 
@@ -1628,6 +1649,45 @@ async function toggleMenuItem(id){
     console.error("Menu update error:", error);
     flash('Menu update could not be saved online. Please sign in as Firebase admin and try again.', 'error');
     loadAdminDashboard();
+  }
+}
+
+async function deleteMenuItem(id){
+  const data = getData();
+  const item = data.menuItems.find(m => m.id === id);
+  if(!item) return;
+  if(item.available) return flash('Hide the item first, then delete it.', 'error');
+  if(!confirm(`Delete "${item.name}" from the menu permanently?`)) return;
+  try{
+    if(!isFirebaseAdmin()) throw new Error('Not an admin');
+    await sharedMenuCollection.doc(String(id)).delete();
+    data.menuItems = data.menuItems.filter(m => m.id !== id);
+    saveData(data);
+    flash(`"${item.name}" deleted.`, 'success');
+    loadAdminDashboard();
+  }catch(error){
+    console.error('Delete menu item error:', error);
+    flash('Could not delete the item. Check the admin sign-in and Firestore rules.', 'error');
+  }
+}
+
+async function deleteHiddenItems(){
+  const data = getData();
+  const hidden = data.menuItems.filter(m => !m.available);
+  if(!hidden.length) return flash('No hidden items to delete.', 'info');
+  if(!confirm(`Permanently delete ${hidden.length} hidden item(s)?\n\n` + hidden.map(h => h.name).join(', '))) return;
+  try{
+    if(!isFirebaseAdmin()) throw new Error('Not an admin');
+    const batch = firestore.batch();
+    hidden.forEach(h => batch.delete(sharedMenuCollection.doc(String(h.id))));
+    await batch.commit();
+    data.menuItems = data.menuItems.filter(m => m.available);
+    saveData(data);
+    flash(`${hidden.length} hidden item(s) deleted.`, 'success');
+    loadAdminDashboard();
+  }catch(error){
+    console.error('Delete hidden items error:', error);
+    flash('Could not delete the hidden items. Check the admin sign-in and Firestore rules.', 'error');
   }
 }
 
@@ -1824,9 +1884,6 @@ function verifyQR(e){
   startSharedMenuListener();
   firebaseAuth.onAuthStateChanged(user => { if(user) startSharedAccountListeners(); });
   const data = getData();
-  const defaults = defaultData();
-  const existingNames = data.menuItems.map(i => i.name);
-  defaults.menuItems.forEach(item => { if(!existingNames.includes(item.name)) data.menuItems.push(item); });
   data.menuItems.forEach(item => {
     if(FOOD_IMAGES[item.name]) item.img = FOOD_IMAGES[item.name];
     if(!item.img) item.img = FOOD_IMAGES[item.name] || FOOD_EMOJI[item.name] || '🍽️';
