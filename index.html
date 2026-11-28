@@ -26,7 +26,6 @@
       radial-gradient(circle at 12% 18%, rgba(79,70,229,.08), transparent 45%),
       radial-gradient(circle at 88% 82%, rgba(6,182,212,.08), transparent 45%);
   }
-  /* NAV */
   .glass-nav{
     background:rgba(255,255,255,.75);
     backdrop-filter:blur(18px);
@@ -48,7 +47,6 @@
     transition:.2s;font-size:.94rem;cursor:pointer;
   }
   .nav-link-custom:hover{background:#eef2ff;color:var(--brand) !important;}
-  /* BUTTONS */
   .btn-primary-soft{
     background:linear-gradient(135deg,#4f46e5,#06b6d4);
     color:#fff;border-radius:60px;padding:.65rem 1.7rem;
@@ -67,7 +65,12 @@
     background:#fff;border-color:var(--brand);color:var(--brand);
     transform:translateY(-2px);box-shadow:0 10px 22px rgba(15,23,42,.06);
   }
-  /* FOOD CARD */
+  .btn-cancel-soft{
+    border-radius:60px;padding:.5rem 1.2rem;font-weight:700;
+    border:1.5px solid #fecaca;background:#fef2f2;color:#b91c1c;
+    transition:.2s;font-size:.85rem;
+  }
+  .btn-cancel-soft:hover{background:#dc2626;color:#fff;border-color:#dc2626;}
   .food-card{
     border:none;border-radius:22px;background:#fff;
     box-shadow:0 10px 34px -10px rgba(15,23,42,.08);
@@ -102,7 +105,6 @@
     padding:.3rem .85rem;border-radius:40px;font-size:.75rem;
   }
   .stock-pill.low{background:#fef3c7;color:#92400e;}
-  /* HERO */
   .hero-premium{
     background:linear-gradient(135deg,#ffffff 0%,#eef2ff 60%,#cffafe 100%);
     border-radius:2.2rem;
@@ -129,14 +131,12 @@
     0%,100%{transform:translateY(0);}
     50%{transform:translateY(-12px);}
   }
-  /* WALLET */
   .wallet-glow{
     background:linear-gradient(135deg,#4f46e5,#06b6d4);
     color:#fff;border-radius:1.4rem;padding:1.1rem 1.8rem;
     box-shadow:0 14px 30px -10px rgba(79,70,229,.5);
   }
   .wallet-glow .text-secondary{color:rgba(255,255,255,.85) !important;}
-  /* FORM */
   .form-control-premium{
     border-radius:14px;border:1.5px solid #e2e8f0;
     padding:.75rem 1.1rem;background:#fff;transition:.2s;font-weight:500;
@@ -145,12 +145,10 @@
     border-color:var(--brand);
     box-shadow:0 0 0 4px rgba(79,70,229,.12);
   }
-  /* FLASH */
   .flash-fade{animation:slideDown .3s ease-out;}
   @keyframes slideDown{from{opacity:0;transform:translateY(-12px);}to{opacity:1;transform:translateY(0);}}
   .page-transition{animation:fadePage .3s ease;}
   @keyframes fadePage{from{opacity:.3;transform:scale(.98);}to{opacity:1;transform:scale(1);}}
-  /* BADGES */
   .status-badge{
     padding:.3rem .9rem;border-radius:40px;font-size:.72rem;font-weight:700;
   }
@@ -158,7 +156,6 @@
     background:#eef2ff;color:#4338ca;font-weight:600;
     padding:.3rem .9rem;border-radius:40px;font-size:.72rem;
   }
-  /* UPI SECTION */
   .upi-card{
     background:linear-gradient(160deg,#ffffff 0%,#f8fafc 100%);
     border-radius:26px;padding:1.6rem;text-align:center;
@@ -195,14 +192,6 @@
     padding:.4rem 1rem;border-radius:40px;font-size:.95rem;
     display:inline-block;
   }
-  /* QR SIM */
-  .qr-sim{
-    background:#0f172a;color:#a5f3fc;border-radius:12px;
-    padding:.7rem 1rem;font-family:ui-monospace,monospace;
-    font-size:.85rem;letter-spacing:.5px;
-    border:1px dashed #334155;word-break:break-all;
-  }
-  /* SECRET ADMIN */
   #secretAdminBtn{
     position:fixed;bottom:14px;right:14px;
     width:36px;height:36px;border-radius:50%;
@@ -222,9 +211,7 @@
     backdrop-filter:blur(10px);box-shadow:0 14px 40px -12px rgba(15,23,42,.08);
   }
   .table-hover-effect tbody tr:hover{background:#f8fafc;}
-  /* ADMIN SELECT */
   .admin-select{font-size:.8rem;border-radius:10px;}
-  /* Section headings */
   .section-head{
     display:flex;align-items:center;gap:.6rem;
     font-weight:800;letter-spacing:-.3px;margin-bottom:1rem;
@@ -235,7 +222,6 @@
     color:#fff;display:flex;align-items:center;justify-content:center;
     font-size:1.1rem;box-shadow:0 8px 18px -6px rgba(79,70,229,.5);
   }
-  /* ORDER QR CARD */
   .order-qr-card{
     background:#f8fafc;border-radius:16px;padding:1rem;
     border:1px dashed #cbd5e1;
@@ -249,7 +235,6 @@
     border-radius:8px;font-family:ui-monospace,monospace;
     font-size:.85rem;font-weight:600;
   }
-  /* QR SCANNER (student) */
   #qrReader{
     width:100%;
     max-width:400px;
@@ -270,7 +255,6 @@
     border-radius:14px;padding:.75rem 1rem;
     font-weight:600;font-size:.9rem;
   }
-  /* ADMIN SHOW-QR MODAL */
   .admin-qr-modal-img{
     width:260px;height:260px;background:#fff;
     border-radius:16px;padding:10px;
@@ -282,6 +266,10 @@
     font-size:.75rem;word-break:break-all;
     background:#eef2ff;color:#4338ca;
     padding:.5rem .8rem;border-radius:10px;
+  }
+  .cancel-notice{
+    background:#fef2f2;border:1px solid #fecaca;border-radius:14px;
+    padding:.9rem 1rem;color:#991b1b;font-size:.9rem;
   }
 </style>
 </head>
@@ -313,7 +301,6 @@
   </div>
 </nav>
 
-<!-- SECRET ADMIN BUTTON -->
 <button id="secretAdminBtn" title="Staff Access" onclick="openAdminLogin()">
   <i class="bi bi-shield-lock-fill"></i>
 </button>
@@ -456,12 +443,6 @@
           <div class="mt-3">
             <div class="amount-chip" id="upiAmountChip">Paying ₹0</div>
           </div>
-          <div class="upi-apps">
-            <div class="upi-app gpay" title="Google Pay"><i class="bi bi-google"></i></div>
-            <div class="upi-app phonepe" title="PhonePe"><i class="bi bi-phone"></i></div>
-            <div class="upi-app paytm" title="Paytm"><i class="bi bi-currency-rupee"></i></div>
-            <div class="upi-app bhim" title="BHIM"><i class="bi bi-bank"></i></div>
-          </div>
           <button class="btn btn-primary-soft mt-4 px-4" onclick="simulateUPIPayment()">
             <i class="bi bi-shield-check me-2"></i>Simulate Successful Payment
           </button>
@@ -484,7 +465,7 @@
     <div id="allOrders"></div>
   </div>
 
-  <!-- SCAN (student — scan the QR shown by admin to collect) -->
+  <!-- SCAN (student) -->
   <div id="page-scan" class="page-transition d-none">
     <div class="row justify-content-center">
       <div class="col-md-7 col-lg-6">
@@ -528,6 +509,7 @@
     <div class="alert alert-info border-0" style="border-radius:16px;">
       <i class="bi bi-info-circle me-2"></i>
       Click <b>Show QR</b> on any order to display the collection QR for the student to scan.
+      You can also <b>cancel</b> an order at any time before collection — the amount is refunded automatically.
     </div>
 
     <div class="section-head mt-4"><i class="bi bi-list-check"></i><h4 class="mb-0">All Orders</h4></div>
@@ -608,7 +590,6 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 
-<!-- Firebase SDK (compat version for this existing single-file HTML project) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -628,10 +609,11 @@ const firebaseConfig = {
 
 const FIREBASE_ADMIN_UIDS = [
   "z6a3FT6C6SMEze38HWJ3OdRuc7c2",
-  "afRrBhEffbVPpMzo8ToELVg36P83"
+  "DwUY2XSk0ZegXdoBPR9Jcgzal4e2"
 ];
-function isAdminUid(uid) {
-  return FIREBASE_ADMIN_UIDS.includes(uid);
+
+function isFirebaseAdmin(uid = firebaseAuth.currentUser?.uid) {
+  return !!uid && FIREBASE_ADMIN_UIDS.includes(uid);
 }
 firebase.initializeApp(firebaseConfig);
 const firebaseAuth = firebase.auth();
@@ -655,19 +637,13 @@ function startSharedMenuListener(){
       sharedMenuReady = true;
       return;
     }
-
     const onlineItems = snapshot.docs.map(doc => doc.data());
     onlineItems.sort((a, b) => Number(a.id) - Number(b.id));
-
     const localData = getData();
     localData.menuItems = onlineItems;
-    localData.nextMenuItemId = Math.max(
-      12,
-      ...onlineItems.map(item => Number(item.id) || 0).map(id => id + 1)
-    );
+    localData.nextMenuItemId = Math.max(12, ...onlineItems.map(item => Number(item.id) || 0).map(id => id + 1));
     saveData(localData);
     sharedMenuReady = true;
-
     if(currentPage === "home") loadHome();
     if(currentPage === "admin") loadAdminDashboard();
     if(currentPage === "student") loadStudentDashboard();
@@ -680,17 +656,14 @@ function startSharedMenuListener(){
 async function publishLocalMenuIfEmpty(){
   const snapshot = await sharedMenuCollection.limit(1).get();
   if(!snapshot.empty) return;
-
   const items = getData().menuItems;
   const batch = firestore.batch();
-  items.forEach(item => {
-    batch.set(sharedMenuCollection.doc(String(item.id)), item);
-  });
+  items.forEach(item => batch.set(sharedMenuCollection.doc(String(item.id)), item));
   await batch.commit();
 }
 
 async function saveSharedMenuItem(item){
-  if(!firebaseAuth.currentUser || !isAdminUid(firebaseAuth.currentUser.uid)){
+  if(!firebaseAuth.currentUser || !isFirebaseAdmin()){
     throw new Error("Please sign in with the authorized Firebase admin account.");
   }
   await sharedMenuCollection.doc(String(item.id)).set(item);
@@ -699,7 +672,7 @@ async function saveSharedMenuItem(item){
 function startSharedAccountListeners(){
   if(!firebaseAuth.currentUser) return;
   const uid = firebaseAuth.currentUser.uid;
-  const isAdmin = isAdminUid(uid);
+  const isAdmin = isFirebaseAdmin(uid);
   if(sharedUsersUnsubscribe) sharedUsersUnsubscribe();
   if(sharedOrdersUnsubscribe) sharedOrdersUnsubscribe();
   if(sharedActivityUnsubscribe) { sharedActivityUnsubscribe(); sharedActivityUnsubscribe = null; }
@@ -740,9 +713,7 @@ function startSharedAccountListeners(){
     const data = getData();
     const remoteOrders = snapshot.docs.map(doc => doc.data());
     if(isAdmin) data.orders = remoteOrders;
-    else {
-      data.orders = data.orders.filter(o => o.userId !== uid).concat(remoteOrders);
-    }
+    else data.orders = data.orders.filter(o => o.userId !== uid).concat(remoteOrders);
     saveData(data);
     if(currentPage === 'admin') loadAdminDashboard();
     if(currentPage === 'student') loadStudentDashboard();
@@ -894,7 +865,7 @@ function showPage(page){
     if(id==='Login' || id==='Register') el.classList.toggle('d-none', logged);
     else if(id==='Student') el.classList.toggle('d-none', !logged || admin);
     else if(id==='Wallet' || id==='Orders') el.classList.toggle('d-none', !logged || admin);
-    else if(id==='Scan') el.classList.toggle('d-none', !logged || admin); // students only
+    else if(id==='Scan') el.classList.toggle('d-none', !logged || admin);
     else if(id==='Admin' || id==='Verify') el.classList.toggle('d-none', !admin);
     else if(id==='Logout') el.classList.toggle('d-none', !logged);
   });
@@ -935,83 +906,45 @@ function loadHome(){
 /* ============================================================
    AUTH
    ============================================================ */
-   
 async function login(e) {
   e.preventDefault();
-
   const email = document.getElementById('loginEmail').value.trim().toLowerCase();
   const password = document.getElementById('loginPassword').value;
   const button = e.submitter;
-
-  if (button) {
-    button.disabled = true;
-    button.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Logging in...';
-  }
+  if (button) { button.disabled = true; button.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Logging in...'; }
 
   try {
-    // Step 1: Authenticate with Firebase
-    const credential = await firebaseAuth.signInWithEmailAndPassword(
-      email,
-      password
-    );
-
+    const credential = await firebaseAuth.signInWithEmailAndPassword(email, password);
     const firebaseUser = credential.user;
     const uid = firebaseUser.uid;
 
-    // Step 2: Check whether this is the authorized admin
-    if (isAdminUid(uid)) {
-      const localAdmin = getData().users.find(u => u.role === 'admin') || {
-        id: 1,
-        name: 'Admin',
-        email: email,
-        role: 'admin',
-        walletBalance: 0
-      };
-
-      setSession({
-        id: localAdmin.id,
-        name: localAdmin.name,
-        email: email,
-        role: 'admin'
-      });
-
+    if (isFirebaseAdmin(uid)) {
+      const localAdmin = getData().users.find(u => u.role === 'admin') || { id:1, name:'Admin', email:email, role:'admin', walletBalance:0 };
+      setSession({ id: localAdmin.id, name: localAdmin.name, email: email, role: 'admin' });
       startSharedAccountListeners();
-
       await publishLocalMenuIfEmpty();
-
       document.getElementById('loginEmail').value = '';
       document.getElementById('loginPassword').value = '';
-
       flash('Admin login successful!', 'success');
       showPage('admin');
       return;
     }
 
-    // Step 3: Get the student's Firestore profile
     const userRef = usersCollection.doc(uid);
     const userSnap = await userRef.get();
-
     let profile;
-
     if (userSnap.exists) {
       profile = userSnap.data();
     } else {
-      // Recover accounts that exist in Authentication
-      // but do not yet have a Firestore profile.
       profile = {
-        uid: uid,
-        id: uid,
+        uid: uid, id: uid,
         name: firebaseUser.displayName || email.split('@')[0],
-        email: email,
-        role: 'student',
-        walletBalance: 0,
+        email: email, role: 'student', walletBalance: 0,
         createdAt: new Date().toISOString()
       };
-
       await userRef.set(profile);
     }
 
-    // Step 4: Save student information locally
     profile.uid = uid;
     profile.id = uid;
     profile.email = email;
@@ -1019,43 +952,22 @@ async function login(e) {
     profile.walletBalance = Number(profile.walletBalance || 0);
 
     const data = getData();
-
-    data.users = data.users.filter(
-      u => u.uid !== uid && u.id !== uid
-    );
-
+    data.users = data.users.filter(u => u.uid !== uid && u.id !== uid);
     data.users.push(profile);
     saveData(data);
 
-    // Step 5: Create the student session
-    setSession({
-      id: uid,
-      uid: uid,
-      name: profile.name,
-      email: email,
-      role: 'student'
-    });
-
-    // Step 6: Start Firebase listeners
+    setSession({ id: uid, uid: uid, name: profile.name, email: email, role: 'student' });
     startSharedAccountListeners();
 
-    // Record login activity without blocking login
-    try {
-      await recordStudentLogin(profile);
-    } catch (activityError) {
-      console.error('Login activity error:', activityError);
-    }
+    try { await recordStudentLogin(profile); } catch (activityError) { console.error('Login activity error:', activityError); }
 
-    // Step 7: Open student dashboard
     document.getElementById('loginEmail').value = '';
     document.getElementById('loginPassword').value = '';
-
     flash('Welcome back, ' + profile.name + '!', 'success');
     showPage('student');
 
   } catch (error) {
     console.error('LOGIN ERROR:', error);
-
     const messages = {
       'auth/user-not-found': 'Account not found. Please register first.',
       'auth/wrong-password': 'Incorrect password. Please try again.',
@@ -1064,67 +976,35 @@ async function login(e) {
       'auth/too-many-requests': 'Too many attempts. Please try again later.',
       'permission-denied': 'Firestore permission denied. Please check your Firebase rules.'
     };
-
-    flash(
-      messages[error.code] || 'Login failed: ' + error.message,
-      'error'
-    );
-
+    flash(messages[error.code] || 'Login failed: ' + error.message, 'error');
   } finally {
-    if (button) {
-      button.disabled = false;
-      button.innerHTML = '<i class="bi bi-box-arrow-in-right me-2"></i>Login';
-    }
+    if (button) { button.disabled = false; button.innerHTML = '<i class="bi bi-box-arrow-in-right me-2"></i>Login'; }
   }
 }
 
-
 async function register(e) {
   e.preventDefault();
-
   const name = document.getElementById('regName').value.trim();
   const email = document.getElementById('regEmail').value.trim().toLowerCase();
   const password = document.getElementById('regPassword').value;
   const form = e.currentTarget;
   const button = e.submitter || form.querySelector('button[type="submit"], button:not([type])');
 
-  if (!name || !email || !password) {
-    flash('Please fill in all fields.', 'error');
-    return;
-  }
-
-  if (password.length < 6) {
-    flash('Password must contain at least 6 characters.', 'error');
-    return;
-  }
-
-  if (button) {
-    button.disabled = true;
-    button.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating account...';
-  }
+  if (!name || !email || !password) { flash('Please fill in all fields.', 'error'); return; }
+  if (password.length < 6) { flash('Password must contain at least 6 characters.', 'error'); return; }
+  if (button) { button.disabled = true; button.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating account...'; }
 
   let signedInUid = null;
-
   try {
     let firebaseUser;
     let accountAlreadyExisted = false;
-
-    // First try to create a new Firebase Authentication account.
     try {
       const credential = await firebaseAuth.createUserWithEmailAndPassword(email, password);
       firebaseUser = credential.user;
       signedInUid = firebaseUser.uid;
-
-      // Keep the Firebase Auth display name in sync with the registration form.
-      if (firebaseUser.updateProfile) {
-        await firebaseUser.updateProfile({ displayName: name });
-      }
+      if (firebaseUser.updateProfile) await firebaseUser.updateProfile({ displayName: name });
     } catch (createError) {
-      // If Auth creation succeeded earlier but the Firestore profile save failed,
-      // a retry will return email-already-in-use. Sign in with the entered
-      // credentials and repair the missing profile instead of getting stuck.
       if (createError.code !== 'auth/email-already-in-use') throw createError;
-
       const credential = await firebaseAuth.signInWithEmailAndPassword(email, password);
       firebaseUser = credential.user;
       signedInUid = firebaseUser.uid;
@@ -1132,101 +1012,77 @@ async function register(e) {
     }
 
     const uid = firebaseUser.uid;
-
-    // Never allow a student registration attempt to modify the admin profile.
-    if (isAdminUid(uid)) {
-      throw Object.assign(new Error('This email belongs to the administrator account. Please use the staff login.'), {
-        code: 'registration/admin-account'
-      });
+    if (isFirebaseAdmin(uid)) {
+      throw Object.assign(new Error('This email belongs to the administrator account. Please use the staff login.'), { code: 'registration/admin-account' });
     }
 
-    // Read first so an existing wallet balance and registration date are preserved.
     const userRef = usersCollection.doc(uid);
     const userSnap = await userRef.get();
     const existingProfile = userSnap.exists ? userSnap.data() : {};
-
     const profile = {
       ...existingProfile,
-      uid: uid,
-      id: uid,
+      uid: uid, id: uid,
       name: userSnap.exists && existingProfile.name ? existingProfile.name : name,
-      email: email,
-      role: 'student',
+      email: email, role: 'student',
       walletBalance: Number(existingProfile.walletBalance || 0),
       createdAt: existingProfile.createdAt || new Date().toISOString()
     };
-
-    // Merge avoids wiping any additional profile fields used by the app.
     await userRef.set(profile, { merge: true });
 
-    // Update the local cache so the admin/student UI can show the new profile.
     const data = getData();
-    data.users = data.users.filter(
-      u => u.uid !== uid && u.id !== uid && String(u.email || '').toLowerCase() !== email
-    );
+    data.users = data.users.filter(u => u.uid !== uid && u.id !== uid && String(u.email || '').toLowerCase() !== email);
     data.users.push(profile);
     saveData(data);
 
-    // Registration ends on the login page; do not leave a new account signed in.
     await firebaseAuth.signOut();
     signedInUid = null;
-
     document.getElementById('regName').value = '';
     document.getElementById('regEmail').value = '';
     document.getElementById('regPassword').value = '';
 
-    if (accountAlreadyExisted) {
-      flash('Your account already existed. We checked/repaired its student profile. Please login.', 'success');
-    } else {
-      flash('Account created successfully! Please login.', 'success');
-    }
+    if (accountAlreadyExisted) flash('Your account already existed. We checked/repaired its student profile. Please login.', 'success');
+    else flash('Account created successfully! Please login.', 'success');
     showPage('login');
 
   } catch (error) {
     console.error('FULL REGISTRATION ERROR:', error);
-
-    // If profile creation failed after Auth sign-in, sign out safely.
-    // The next attempt can recover using the email/password entered above.
     if (signedInUid && firebaseAuth.currentUser && firebaseAuth.currentUser.uid === signedInUid) {
-      try { await firebaseAuth.signOut(); } catch (signOutError) {
-        console.warn('Could not sign out after registration error:', signOutError);
-      }
+      try { await firebaseAuth.signOut(); } catch (signOutError) { console.warn('Could not sign out after registration error:', signOutError); }
     }
-
     const messages = {
-      'auth/email-already-in-use':
-        'This email is already registered. Enter the same password to repair its profile, or go to Login.',
-      'auth/wrong-password':
-        'This email is already registered, but the password is incorrect. Please use Login or reset your password.',
-      'auth/invalid-credential':
-        'This email may already be registered. Check the password or go to Login.',
-      'auth/invalid-email':
-        'Please enter a valid email address.',
-      'auth/weak-password':
-        'Password is too weak. Use at least 6 characters.',
-      'auth/operation-not-allowed':
-        'Email/password registration is disabled in Firebase Authentication. Enable the Email/Password provider.',
-      'auth/unauthorized-domain':
-        'This website domain is not authorized in Firebase. Add your GitHub Pages domain under Firebase Authentication settings.',
-      'auth/network-request-failed':
-        'Network error. Check your internet connection and try again.',
-      'permission-denied':
-        'Firebase Firestore denied access to the student profile. Check your Firestore security rules.',
-      'registration/admin-account':
-        'This email belongs to the administrator account. Please use the staff login.',
-      'auth/too-many-requests':
-        'Too many attempts. Please try again later.'
+      'auth/email-already-in-use': 'This email is already registered. Enter the same password to repair its profile, or go to Login.',
+      'auth/wrong-password': 'This email is already registered, but the password is incorrect. Please use Login or reset your password.',
+      'auth/invalid-credential': 'This email may already be registered. Check the password or go to Login.',
+      'auth/invalid-email': 'Please enter a valid email address.',
+      'auth/weak-password': 'Password is too weak. Use at least 6 characters.',
+      'auth/operation-not-allowed': 'Email/password registration is disabled in Firebase Authentication. Enable the Email/Password provider.',
+      'auth/unauthorized-domain': 'This website domain is not authorized in Firebase. Add your GitHub Pages domain under Firebase Authentication settings.',
+      'auth/network-request-failed': 'Network error. Check your internet connection and try again.',
+      'permission-denied': 'Firebase Firestore denied access to the student profile. Check your Firestore security rules.',
+      'registration/admin-account': 'This email belongs to the administrator account. Please use the staff login.',
+      'auth/too-many-requests': 'Too many attempts. Please try again later.'
     };
-
     flash(messages[error.code] || `Registration failed: ${error.message || 'Unknown error'}`, 'error');
-
   } finally {
-    if (button) {
-      button.disabled = false;
-      button.innerHTML = '<i class="bi bi-person-add me-2"></i>Register';
-    }
+    if (button) { button.disabled = false; button.innerHTML = '<i class="bi bi-person-add me-2"></i>Register'; }
   }
 }
+
+/* ============================================================
+   LOGOUT
+   ============================================================ */
+async function logout(){
+  try{ await firebaseAuth.signOut(); }catch(e){ console.warn(e); }
+  if(sharedMenuUnsubscribe){ sharedMenuUnsubscribe(); sharedMenuUnsubscribe = null; }
+  if(sharedUsersUnsubscribe){ sharedUsersUnsubscribe(); sharedUsersUnsubscribe = null; }
+  if(sharedOrdersUnsubscribe){ sharedOrdersUnsubscribe(); sharedOrdersUnsubscribe = null; }
+  if(sharedActivityUnsubscribe){ sharedActivityUnsubscribe(); sharedActivityUnsubscribe = null; }
+  if(sharedWalletTransactionsUnsubscribe){ sharedWalletTransactionsUnsubscribe(); sharedWalletTransactionsUnsubscribe = null; }
+  clearSession();
+  flash('Logged out successfully.', 'success');
+  showPage('home');
+}
+
 /* ============================================================
    SECRET ADMIN LOGIN
    ============================================================ */
@@ -1238,19 +1094,16 @@ async function openAdminLogin(){
 
   try{
     const credential = await firebaseAuth.signInWithEmailAndPassword(email.trim(), password);
-    if(!isAdminUid(credential.user.uid)){
+    if(!isFirebaseAdmin(credential.user.uid)){
       await firebaseAuth.signOut();
       flash('Access denied. This account is not an authorized admin.', 'error');
       return;
     }
-
-    const localAdmin = getData().users.find(u => u.role === 'admin') || {
-      id: 1, name: 'Admin', email: email.trim(), role: 'admin', walletBalance: 0
-    };
+    const localAdmin = getData().users.find(u => u.role === 'admin') || { id:1, name:'Admin', email:email.trim(), role:'admin', walletBalance:0 };
     setSession({ id: localAdmin.id, role: 'admin', name: localAdmin.name });
     await publishLocalMenuIfEmpty();
     startSharedAccountListeners();
-    flash('Staff access granted. Shared menu, students and orders connected.', 'success');
+    flash('Staff access granted.', 'success');
     showPage('admin');
   }catch(error){
     console.error("Firebase admin login error:", error);
@@ -1295,22 +1148,34 @@ function loadStudentDashboard(){
   `).join('');
   loadRecentOrders();
 }
+
 function loadRecentOrders(){
   const user = getCurrentUser(); if(!user) return;
   const data = getData();
   const orders = data.orders.filter(o => o.userId === (user.uid || user.id)).slice(-5).reverse();
   const c = document.getElementById('recentOrders');
   if(!orders.length){ c.innerHTML = '<p class="text-secondary">No orders yet.</p>'; return; }
-  c.innerHTML = `<div class="table-responsive card-soft p-3"><table class="table table-hover align-middle mb-0"><thead><tr><th>Order ID</th><th>Amount</th><th>Pickup</th><th>Status</th></tr></thead><tbody>${orders.map(o => `
-    <tr><td><span class="order-id-code">${o.id}</span></td><td>₹${o.totalAmount.toFixed(2)}</td><td>${o.pickupTime}</td><td><span class="status-badge bg-${statusColor(o.status)} text-dark">${o.status}</span></td></tr>
-  `).join('')}</tbody></table></div>`;
+  c.innerHTML = `<div class="table-responsive card-soft p-3"><table class="table table-hover align-middle mb-0">
+    <thead><tr><th>Order ID</th><th>Amount</th><th>Pickup</th><th>Status</th><th></th></tr></thead>
+    <tbody>${orders.map(o => `
+      <tr>
+        <td><span class="order-id-code">${o.id}</span></td>
+        <td>₹${o.totalAmount.toFixed(2)}</td>
+        <td>${o.pickupTime}</td>
+        <td><span class="status-badge bg-${statusColor(o.status)} text-dark">${o.status}</span></td>
+        <td>${canStudentCancel(o) ? `<button class="btn btn-sm btn-cancel-soft" onclick="confirmStudentCancel('${o.id}')"><i class="bi bi-x-circle me-1"></i>Cancel</button>` : ''}</td>
+      </tr>
+    `).join('')}</tbody></table></div>`;
 }
+
 function statusColor(s){
+  if(s === 'Cancelled') return 'danger';
   if(s === 'Collected') return 'secondary';
   if(s === 'Ready for Pickup') return 'success';
   if(s === 'Preparing' || s === 'Order Confirmed') return 'info';
   return 'warning';
 }
+
 async function placeOrder(e){
   e.preventDefault();
   const user = getCurrentUser(); if(!user) return flash('Please login.','error');
@@ -1369,6 +1234,146 @@ async function placeOrder(e){
 }
 
 /* ============================================================
+   ORDER CANCELLATION + REFUND
+   ============================================================ */
+function canStudentCancel(order){
+  return ['Order Placed','Order Confirmed','Preparing','Ready for Pickup'].includes(order.status);
+}
+function canAdminCancel(order){
+  return !!order && order.status !== 'Collected' && order.status !== 'Cancelled';
+}
+
+function confirmStudentCancel(orderId){
+  if(!confirm('Cancel this order and get a full refund to your wallet?')) return;
+  cancelOrder(orderId, 'student', 'Cancelled by student');
+}
+
+function confirmAdminCancel(orderId){
+  const reason = prompt('Reason for cancelling this order (will be shown to the student). Leave blank for "Cancelled by staff":');
+  if(reason === null) return;
+  cancelOrder(orderId, 'admin', (reason || '').trim() || 'Cancelled by staff');
+}
+
+async function cancelOrder(orderId, cancelledBy, reason){
+  const user = getCurrentUser();
+  if(!user) return flash('Please login first.', 'error');
+
+  const data = getData();
+  const order = data.orders.find(o => o.id === orderId);
+  if(!order) return flash('Order not found.', 'error');
+
+  if(order.status === 'Collected') return flash('Collected orders cannot be cancelled.', 'error');
+  if(order.status === 'Cancelled') return flash('This order is already cancelled.', 'error');
+
+  if(cancelledBy === 'student'){
+    if(order.userId !== (user.uid || user.id)) return flash('You can only cancel your own orders.', 'error');
+    if(!canStudentCancel(order)) return flash('This order cannot be cancelled.', 'error');
+  } else if(cancelledBy === 'admin'){
+    if(user.role !== 'admin') return flash('Only staff can cancel this order.', 'error');
+    if(!canAdminCancel(order)) return flash('This order cannot be cancelled.', 'error');
+  }
+
+  const shouldRefund = Number(order.totalAmount) > 0;
+  const cancelledAt = new Date().toISOString();
+  const finalReason = reason || (cancelledBy === 'student' ? 'Cancelled by student' : 'Cancelled by staff');
+
+  try{
+    await firestore.runTransaction(async transaction => {
+      const orderRef = ordersCollection.doc(orderId);
+      const orderSnap = await transaction.get(orderRef);
+      if(!orderSnap.exists) throw new Error('ORDER_NOT_FOUND');
+      const liveOrder = orderSnap.data();
+      if(liveOrder.status === 'Cancelled') throw new Error('ALREADY_CANCELLED');
+      if(liveOrder.status === 'Collected') throw new Error('ALREADY_COLLECTED');
+      if(cancelledBy === 'student'){
+        if(liveOrder.userId !== (firebaseAuth.currentUser && firebaseAuth.currentUser.uid)) throw new Error('NOT_ORDER_OWNER');
+        if(!['Order Placed','Order Confirmed','Preparing','Ready for Pickup'].includes(liveOrder.status)) throw new Error('CANCEL_NOT_ALLOWED');
+      } else if(!isFirebaseAdmin()) {
+        throw new Error('ADMIN_REQUIRED');
+      }
+
+      const userRef = usersCollection.doc(liveOrder.userId);
+      const userSnap = await transaction.get(userRef);
+      if(!userSnap.exists) throw new Error('STUDENT_NOT_FOUND');
+
+      const currentBalance = Number(userSnap.data().walletBalance || 0);
+
+      transaction.update(orderRef, {
+        status: 'Cancelled',
+        cancelledAt,
+        cancelledBy,
+        cancelReason: finalReason
+      });
+
+      if(shouldRefund){
+        transaction.update(userRef, {
+          walletBalance: currentBalance + Number(liveOrder.totalAmount || 0),
+          walletUpdatedAt: cancelledAt
+        });
+        const refundTxnRef = walletTransactionsCollection.doc(`refund_${orderId}`);
+        transaction.set(refundTxnRef, {
+          id: `refund_${orderId}`,
+          userId: liveOrder.userId,
+          amount: Number(liveOrder.totalAmount || 0),
+          type: 'CREDIT',
+          description: `Refund for cancelled order ${orderId}`,
+          createdAt: cancelledAt
+        });
+      }
+    });
+  }catch(error){
+    console.error('Cancel order error:', error);
+    console.log("Error Code:", error.code);
+    console.log("Error Message:", error.message);
+    
+    const msgs = {
+      ORDER_NOT_FOUND: 'Order not found.',
+      ALREADY_CANCELLED: 'This order is already cancelled.',
+      ALREADY_COLLECTED: 'Collected orders cannot be cancelled.',
+      STUDENT_NOT_FOUND: 'Student wallet not found.',
+      NOT_ORDER_OWNER: 'You can only cancel your own orders.',
+      CANCEL_NOT_ALLOWED: 'This order is no longer eligible for cancellation.',
+      ADMIN_REQUIRED: 'Only an authorized admin can cancel this order.'
+    };
+    const errorMsg = msgs[error.message] || `Cancel failed: ${error.message || 'Unknown error'}`;
+    return flash(errorMsg, 'error');
+  }
+
+  const fresh = getData();
+  const localOrder = fresh.orders.find(o => o.id === orderId);
+  if(localOrder){
+    localOrder.status = 'Cancelled';
+    localOrder.cancelledAt = cancelledAt;
+    localOrder.cancelledBy = cancelledBy;
+    localOrder.cancelReason = finalReason;
+  }
+  order.items.forEach(item => {
+    const mi = fresh.menuItems.find(m => m.name === item.name);
+    if(mi) mi.stock += item.quantity;
+  });
+  if(shouldRefund){
+    const uRec = fresh.users.find(u => u.id === order.userId || u.uid === order.userId);
+    if(uRec) uRec.walletBalance = Number(uRec.walletBalance || 0) + Number(order.totalAmount || 0);
+    fresh.transactions.push({
+      id: `refund_${orderId}`,
+      userId: order.userId,
+      amount: Number(order.totalAmount || 0),
+      type: 'CREDIT',
+      description: `Refund for cancelled order ${orderId}`,
+      createdAt: cancelledAt
+    });
+  }
+  saveData(fresh);
+
+  flash(`Order ${orderId} cancelled.` + (shouldRefund ? ` ₹${Number(order.totalAmount).toFixed(2)} refunded to wallet.` : ''), 'success');
+
+  if(currentPage === 'orders') loadOrders();
+  if(currentPage === 'student') loadStudentDashboard();
+  if(currentPage === 'admin') loadAdminDashboard();
+  if(currentPage === 'wallet') loadWallet();
+}
+
+/* ============================================================
    WALLET + UPI QR
    ============================================================ */
 function loadWallet(){
@@ -1383,8 +1388,8 @@ function loadWallet(){
   c.innerHTML = `<div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Description</th></tr></thead><tbody>${txns.map(t => `
     <tr><td>${new Date(t.createdAt).toLocaleString()}</td>
     <td><span class="badge ${t.type === 'CREDIT' ? 'bg-success' : 'bg-danger'} rounded-pill px-3">${t.type}</span></td>
-    <td class="fw-bold">₹${t.amount.toFixed(2)}</td>
-    <td>${t.description}</td></tr>
+    <td class="fw-bold">₹${Number(t.amount).toFixed(2)}</td>
+    <td>${escapeHtml(t.description || '')}</td></tr>
   `).join('')}</tbody></table></div>`;
 }
 function renderUpiQr(){
@@ -1439,7 +1444,7 @@ async function simulateUPIPayment(){
 }
 
 /* ============================================================
-   ORDERS (student view — shows QR reference only, no scanning here)
+   ORDERS (student view)
    ============================================================ */
 function loadOrders(){
   const user = getCurrentUser(); if(!user) return;
@@ -1459,12 +1464,20 @@ function loadOrders(){
         </div>
         <span class="status-badge bg-${statusColor(o.status)} text-dark">${o.status}</span>
       </div>
-      <div class="py-2">${o.items.map(i => `<div class="d-flex justify-content-between py-1"><span>${i.name} × ${i.quantity}</span><span class="fw-semibold">₹${(i.price * i.quantity).toFixed(2)}</span></div>`).join('')}</div>
+      <div class="py-2">${o.items.map(i => `<div class="d-flex justify-content-between py-1"><span>${escapeHtml(i.name)} × ${i.quantity}</span><span class="fw-semibold">₹${(i.price * i.quantity).toFixed(2)}</span></div>`).join('')}</div>
       <div class="d-flex flex-wrap justify-content-between mt-3 pt-3 border-top">
-        <span><strong>Pickup:</strong> ${o.pickupTime}</span>
+        <span><strong>Pickup:</strong> ${escapeHtml(o.pickupTime)}</span>
         <span class="fs-5"><strong>Total:</strong> ₹${o.totalAmount.toFixed(2)}</span>
       </div>
-      ${o.status !== 'Collected' ? `
+
+      ${o.status === 'Cancelled' ? `
+        <div class="cancel-notice mt-3">
+          <i class="bi bi-x-circle-fill me-2"></i>
+          <strong>Order cancelled</strong>${o.cancelledBy === 'admin' ? ' by staff' : ''}.
+          ${o.cancelReason ? `Reason: ${escapeHtml(o.cancelReason)}.` : ''}
+          <br>₹${o.totalAmount.toFixed(2)} has been refunded to your wallet.
+        </div>
+      ` : o.status !== 'Collected' ? `
         <div class="mt-3 p-3" style="background:#eef2ff;border-radius:14px;">
           <div class="d-flex align-items-center gap-2">
             <i class="bi bi-info-circle-fill" style="color:#4f46e5;"></i>
@@ -1480,10 +1493,16 @@ function loadOrders(){
           <i class="bi bi-check-circle-fill text-success me-1"></i>Collected · Thank you!
         </div>
       `}
-      <div class="mt-3 text-end">
+
+      <div class="mt-3 d-flex justify-content-end gap-2 flex-wrap">
         <a href="receipt.html?id=${encodeURIComponent(o.id)}" target="_blank" class="btn btn-sm btn-outline-soft">
           <i class="bi bi-receipt me-1"></i>Receipt
         </a>
+        ${canStudentCancel(o) ? `
+          <button class="btn btn-sm btn-cancel-soft" onclick="confirmStudentCancel('${o.id}')">
+            <i class="bi bi-x-circle me-1"></i>Cancel & Refund
+          </button>
+        ` : ''}
       </div>
     </div>
   `).join('');
@@ -1498,35 +1517,31 @@ function loadAdminDashboard(){
   const oc = document.getElementById('adminOrders');
   if(!orders.length) oc.innerHTML = '<p class="text-secondary mb-0">No orders yet.</p>';
   else oc.innerHTML = `<div class="table-responsive"><table class="table table-hover align-middle mb-0">
-    <thead><tr><th>Order ID</th><th>Student</th><th>Items &amp; Quantity</th><th>Amount</th><th>Pickup</th><th>Status</th><th>Show QR</th><th>Update</th></tr></thead>
+    <thead><tr><th>Order ID</th><th>Student</th><th>Amount</th><th>Pickup</th><th>Status</th><th>QR</th><th>Cancel / Update</th></tr></thead>
     <tbody>${orders.map(o => {
       const user = data.users.find(u => u.id === o.userId || u.uid === o.userId);
       const collected = o.status === 'Collected';
-      const orderItems = Array.isArray(o.items) ? o.items : [];
-      const itemsHtml = orderItems.length
-        ? `<div class="d-flex flex-column gap-1">${orderItems.map(i => {
-            const itemName = escapeHtml(i.name || 'Unnamed item');
-            const qty = Math.max(0, Number(i.quantity) || 0);
-            const price = Number(i.price) || 0;
-            return `<div class="d-flex justify-content-between align-items-center gap-3 border rounded-3 px-2 py-1" style="min-width:190px;background:#f8faff"><span class="fw-semibold">${itemName}</span><span class="badge bg-primary rounded-pill">× ${qty}</span></div><div class="small text-secondary ps-2">₹${price.toFixed(2)} each · Subtotal ₹${(price * qty).toFixed(2)}</div>`;
-          }).join('')}</div>`
-        : '<span class="small text-danger">Item details unavailable</span>';
+      const cancelled = o.status === 'Cancelled';
       return `<tr>
-        <td><span class="order-id-code">${escapeHtml(o.id || '')}</span></td>
-        <td>${user ? escapeHtml(user.name) : escapeHtml(o.studentName || 'Unknown')}<div class="small text-secondary">${escapeHtml(user ? user.email : (o.studentEmail || ''))}</div></td>
-        <td>${itemsHtml}</td>
-        <td>₹${(Number(o.totalAmount) || 0).toFixed(2)}</td>
-        <td>${escapeHtml(o.pickupTime || '')}</td>
-        <td><span class="status-badge bg-${statusColor(o.status)} text-dark">${escapeHtml(o.status || 'Order Placed')}</span></td>
+        <td><span class="order-id-code">${o.id}</span></td>
+        <td>${escapeHtml(user ? user.name : (o.studentName || 'Unknown'))}<div class="small text-secondary">${escapeHtml(user ? user.email : (o.studentEmail || ''))}</div></td>
+        <td>₹${o.totalAmount.toFixed(2)}</td>
+        <td>${escapeHtml(o.pickupTime)}</td>
+        <td><span class="status-badge bg-${statusColor(o.status)} text-dark">${o.status}</span></td>
         <td>
-          <button class="btn btn-sm ${collected ? 'btn-outline-soft' : 'btn-primary-soft'} px-3"
-            onclick="showOrderQr('${String(o.id || '').replace(/'/g, '&#39;')}')" ${collected ? 'disabled title="Already collected"' : ''}>
-            <i class="bi bi-qr-code me-1"></i>${collected ? 'Collected' : 'Show QR'}
+          <button class="btn btn-sm ${(collected || cancelled) ? 'btn-outline-soft' : 'btn-primary-soft'} px-3"
+            onclick="showOrderQr('${o.id}')" ${(collected || cancelled) ? 'disabled' : ''}>
+            <i class="bi bi-qr-code me-1"></i>${collected ? 'Collected' : cancelled ? 'Cancelled' : 'Show QR'}
           </button>
         </td>
-        <td><select class="form-select form-select-sm admin-select" onchange="updateOrderStatus('${String(o.id || '').replace(/'/g, '&#39;')}', this.value)">
-          ${['Order Placed','Order Confirmed','Preparing','Ready for Pickup','Collected'].map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
-        </select></td>
+        <td>
+          <div class="d-flex gap-1 flex-wrap">
+            ${canAdminCancel(o) ? `<button class="btn btn-sm btn-cancel-soft" onclick="confirmAdminCancel('${o.id}')"><i class="bi bi-x-circle me-1"></i>Cancel</button>` : ''}
+            <select class="form-select form-select-sm admin-select" onchange="updateOrderStatus('${o.id}', this.value)" ${(collected || cancelled) ? 'disabled' : ''}>
+              ${['Order Placed','Order Confirmed','Preparing','Ready for Pickup','Collected'].map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </div>
+        </td>
       </tr>`;
     }).join('')}</tbody></table></div>`;
 
@@ -1536,7 +1551,7 @@ function loadAdminDashboard(){
     <thead><tr><th>Item</th><th>Price</th><th>Stock</th><th>Status</th><th></th></tr></thead>
     <tbody>${data.menuItems.map(i => `
       <tr>
-        <td><div class="d-flex align-items-center gap-2">${getFoodImage(i) ? `<img src="${getFoodImage(i)}" style="width:38px;height:38px;border-radius:10px;object-fit:cover;" onerror="this.outerHTML='<span style=\\'font-size:1.6rem\\'>${getFoodEmoji(i)}</span>'">` : `<span style="font-size:1.6rem">${getFoodEmoji(i)}</span>`}<span class="fw-semibold">${i.name}</span></div></td>
+        <td><div class="d-flex align-items-center gap-2">${getFoodImage(i) ? `<img src="${getFoodImage(i)}" style="width:38px;height:38px;border-radius:10px;object-fit:cover;" onerror="this.outerHTML='<span style=\\'font-size:1.6rem\\'>${getFoodEmoji(i)}</span>'">` : `<span style="font-size:1.6rem">${getFoodEmoji(i)}</span>`}<span class="fw-semibold">${escapeHtml(i.name)}</span></div></td>
         <td>₹${i.price.toFixed(0)}</td>
         <td>${i.stock}</td>
         <td>${i.available ? '<span class="badge bg-success rounded-pill">Available</span>' : '<span class="badge bg-secondary rounded-pill">Hidden</span>'}</td>
@@ -1557,6 +1572,7 @@ function showOrderQr(orderId){
   const data = getData();
   const order = data.orders.find(o => o.id === orderId);
   if(!order){ flash('Order not found.','error'); return; }
+  if(order.status === 'Cancelled'){ flash('This order was cancelled — no QR available.','error'); return; }
   const student = data.users.find(u => u.id === order.userId || u.uid === order.userId);
 
   document.getElementById('modalOrderInfo').innerHTML = `
@@ -1570,18 +1586,21 @@ function showOrderQr(orderId){
   `;
   document.getElementById('modalQrToken').textContent = order.qrToken;
 
-  const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' +
-    encodeURIComponent(order.qrToken) + '&margin=0&bgcolor=ffffff&color=0f172a';
+  const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(order.qrToken) + '&margin=0&bgcolor=ffffff&color=0f172a';
   document.getElementById('modalQrImg').src = qrUrl;
 
-  const modal = new bootstrap.Modal(document.getElementById('showQrModal'));
-  modal.show();
+  new bootstrap.Modal(document.getElementById('showQrModal')).show();
 }
 
 async function updateOrderStatus(id, status){
   const data = getData();
   const o = data.orders.find(o => o.id === id);
   if(!o) return;
+  if(o.status === 'Cancelled'){
+    flash('Cancelled orders cannot be changed.', 'error');
+    loadAdminDashboard();
+    return;
+  }
   try{
     await ordersCollection.doc(id).update({status});
     o.status = status; saveData(data);
@@ -1592,11 +1611,11 @@ async function updateOrderStatus(id, status){
     flash('Could not update order status online. Please check your admin login and Firestore rules.', 'error');
   }
 }
+
 async function toggleMenuItem(id){
   const data = getData();
   const item = data.menuItems.find(m => m.id === id);
   if(!item) return;
-
   item.available = !item.available;
   saveData(data);
   try{
@@ -1622,21 +1641,17 @@ async function addMenuItem(e){
   if(!name || !desc || !Number.isFinite(price) || price <= 0 || !Number.isFinite(stock) || stock <= 0){
     return flash('Enter a name, description, valid price and valid stock.', 'error');
   }
-
   const data = getData();
   const item = {
     id: data.nextMenuItemId++, name, description: desc, price, stock,
     available: true, img: img || FOOD_IMAGES[name] || '🍽️'
   };
-
   try{
     await saveSharedMenuItem(item);
     data.menuItems.push(item);
     saveData(data);
     flash('Item added to the shared menu successfully.', 'success');
-    ['itemName','itemDesc','itemPrice','itemStock','itemEmoji'].forEach(id => {
-      document.getElementById(id).value = '';
-    });
+    ['itemName','itemDesc','itemPrice','itemStock','itemEmoji'].forEach(id => { document.getElementById(id).value = ''; });
     loadAdminDashboard();
   }catch(error){
     console.error("Add menu item error:", error);
@@ -1670,18 +1685,10 @@ async function startScanner(){
   const resultEl = document.getElementById('scanResult');
   resultEl.innerHTML = '';
   statusEl.innerHTML = '<div class="alert alert-info border-0 scan-status mb-0"><i class="bi bi-camera-video me-2"></i>Requesting camera permission…</div>';
-
   try{
-    if(!html5QrCode){
-      html5QrCode = new Html5Qrcode("qrReader");
-    }
+    if(!html5QrCode) html5QrCode = new Html5Qrcode("qrReader");
     const config = { fps: 10, qrbox: { width: 250, height: 250 } };
-    await html5QrCode.start(
-      { facingMode: 'environment' },
-      config,
-      onScanSuccess,
-      () => {}
-    );
+    await html5QrCode.start({ facingMode: 'environment' }, config, onScanSuccess, () => {});
     scannerRunning = true;
     startBtn.classList.add('d-none');
     stopBtn.classList.remove('d-none');
@@ -1717,10 +1724,7 @@ function onScanSuccess(decodedText){
   const statusEl = document.getElementById('scanStatus');
   const resultEl = document.getElementById('scanResult');
 
-  if(!user){ 
-    statusEl.innerHTML = '<div class="alert alert-danger border-0 scan-status mb-0">Please log in first.</div>';
-    return;
-  }
+  if(!user){ statusEl.innerHTML = '<div class="alert alert-danger border-0 scan-status mb-0">Please log in first.</div>'; return; }
 
   const token = String(decodedText).trim();
   statusEl.innerHTML = `<div class="alert alert-info border-0 scan-status mb-0"><i class="bi bi-qr-code-scan me-2"></i>Scanned: <code>${escapeHtml(token)}</code></div>`;
@@ -1729,32 +1733,22 @@ function onScanSuccess(decodedText){
   const order = data.orders.find(o => o.qrToken === token);
 
   if(!order){
-    resultEl.innerHTML = `<div class="alert alert-danger border-0" style="border-radius:16px;">
-      <i class="bi bi-x-circle-fill me-2"></i><strong>Invalid QR</strong><br>
-      This QR does not match any order. Ask staff to show the correct QR.
-    </div>`;
+    resultEl.innerHTML = `<div class="alert alert-danger border-0" style="border-radius:16px;"><i class="bi bi-x-circle-fill me-2"></i><strong>Invalid QR</strong><br>This QR does not match any order. Ask staff to show the correct QR.</div>`;
     return;
   }
-
-  // Must belong to this student
-  if(order.userId !== user.id){
-    resultEl.innerHTML = `<div class="alert alert-danger border-0" style="border-radius:16px;">
-      <i class="bi bi-shield-x me-2"></i><strong>Not your order</strong><br>
-      This QR belongs to a different student. Please ask staff for your own order's QR.
-    </div>`;
+  if(order.userId !== (user.uid || user.id)){
+    resultEl.innerHTML = `<div class="alert alert-danger border-0" style="border-radius:16px;"><i class="bi bi-shield-x me-2"></i><strong>Not your order</strong><br>This QR belongs to a different student.</div>`;
     return;
   }
-
-  // Already collected?
+  if(order.status === 'Cancelled'){
+    resultEl.innerHTML = `<div class="alert alert-danger border-0" style="border-radius:16px;"><i class="bi bi-x-circle-fill me-2"></i><strong>Order cancelled</strong><br>This order was cancelled and refunded. No collection needed.</div>`;
+    return;
+  }
   if(order.status === 'Collected'){
-    resultEl.innerHTML = `<div class="alert alert-warning border-0" style="border-radius:16px;">
-      <i class="bi bi-exclamation-circle-fill me-2"></i><strong>Already collected</strong><br>
-      Order <span class="order-id-code">${order.id}</span> was already marked as collected.
-    </div>`;
+    resultEl.innerHTML = `<div class="alert alert-warning border-0" style="border-radius:16px;"><i class="bi bi-exclamation-circle-fill me-2"></i><strong>Already collected</strong><br>Order <span class="order-id-code">${order.id}</span> was already marked as collected.</div>`;
     return;
   }
 
-  // Success — mark collected
   order.status = 'Collected';
   saveData(data);
 
@@ -1772,10 +1766,7 @@ function onScanSuccess(decodedText){
       </div>
     </div>
   </div>
-  <button class="btn btn-outline-soft w-100 mt-2" onclick="clearScanForNext()">
-    <i class="bi bi-arrow-repeat me-2"></i>Done
-  </button>`;
-
+  <button class="btn btn-outline-soft w-100 mt-2" onclick="clearScanForNext()"><i class="bi bi-arrow-repeat me-2"></i>Done</button>`;
   flash(`Order ${order.id} collected successfully! 🎉`, 'success');
 }
 
@@ -1792,7 +1783,7 @@ function escapeHtml(s){
 }
 
 /* ============================================================
-   VERIFY (manual token entry — admin fallback)
+   VERIFY (manual token entry)
    ============================================================ */
 function verifyQR(e){
   e.preventDefault();
@@ -1801,6 +1792,16 @@ function verifyQR(e){
   const order = data.orders.find(o => o.qrToken === token);
   const c = document.getElementById('verificationResult');
   if(order){
+    if(order.status === 'Cancelled'){
+      c.classList.remove('d-none');
+      c.innerHTML = `<div class="alert alert-danger border-0" style="border-radius:16px;">
+        <i class="bi bi-x-circle-fill me-2"></i><strong>Cancelled order</strong><br>
+        Order <span class="order-id-code">${order.id}</span> was cancelled and refunded. It cannot be collected.
+      </div>`;
+      flash('This order was cancelled.','error');
+      document.getElementById('qrToken').value = '';
+      return;
+    }
     const user = data.users.find(u => u.id === order.userId);
     c.classList.remove('d-none');
     c.innerHTML = `<div class="alert alert-success border-0" style="border-radius:16px;">
@@ -1825,9 +1826,7 @@ function verifyQR(e){
   const data = getData();
   const defaults = defaultData();
   const existingNames = data.menuItems.map(i => i.name);
-  defaults.menuItems.forEach(item => {
-    if(!existingNames.includes(item.name)) data.menuItems.push(item);
-  });
+  defaults.menuItems.forEach(item => { if(!existingNames.includes(item.name)) data.menuItems.push(item); });
   data.menuItems.forEach(item => {
     if(FOOD_IMAGES[item.name]) item.img = FOOD_IMAGES[item.name];
     if(!item.img) item.img = FOOD_IMAGES[item.name] || FOOD_EMOJI[item.name] || '🍽️';
